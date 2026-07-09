@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Next Clicker</title>
+  <style>
+    body { 
+      width: 320px; 
+      font-family: Arial, sans-serif; 
+      padding: 16px; 
+      text-align: center; 
+      background: #f8fafc;
+    }
+    h2 { 
+      margin: 0 0 16px 0; 
+      font-size: 18px; 
+      color: #1e293b;
+    }
+    .button-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    button { 
+      width: 100%; 
+      padding: 12px; 
+      font-size: 14px; 
+      border-radius: 8px; 
+      cursor: pointer; 
+      border: none;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+    #startBtn { 
+      background: #10b981; 
+      color: white; 
+    }
+    #startBtn:hover:not(:disabled) {
+      background: #059669;
+    }
+    #stopBtn { 
+      background: #ef4444; 
+      color: white; 
+    }
+    #stopBtn:hover:not(:disabled) {
+      background: #dc2626;
+    }
+    #testBtn { 
+      background: #f59e0b; 
+      color: white; 
+    }
+    #testBtn:hover:not(:disabled) {
+      background: #d97706;
+    }
+    #refreshBtn {
+      background: #3b82f6;
+      color: white;
+    }
+    #refreshBtn:hover:not(:disabled) {
+      background: #2563eb;
+    }
+    button:disabled {
+      background: #9ca3af;
+      cursor: not-allowed;
+      opacity: 0.6;
+    }
+    #status { 
+      margin: 16px 0 8px 0; 
+      font-size: 14px; 
+      color: #374151;
+      font-weight: 500;
+    }
+    .status-indicator {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      margin-right: 6px;
+    }
+    .status-running {
+      background: #10b981;
+    }
+    .status-stopped {
+      background: #6b7280;
+    }
+    .status-testing {
+      background: #f59e0b;
+      animation: pulse 1.5s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+    .tip { 
+      font-size: 12px; 
+      color: #6b7280; 
+      margin: 12px 0 0 0;
+      line-height: 1.4;
+    }
+    .debug {
+      margin-top: 12px;
+      padding: 8px;
+      background: #f3f4f6;
+      border-radius: 6px;
+      font-size: 11px;
+      color: #4b5563;
+      text-align: left;
+    }
+    .button-counts {
+      display: flex;
+      justify-content: space-between;
+      margin: 4px 0;
+    }
+    .regular-count { color: #3b82f6; }
+    .popup-count { color: #8b5cf6; }
+    
+    /* Test animation overlay */
+    #testOverlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(245, 158, 11, 0.1);
+      border: 2px solid #f59e0b;
+      z-index: 10000;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    
+    .scanning-line {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, #f59e0b, transparent);
+      animation: scan 2s linear infinite;
+    }
+    
+    @keyframes scan {
+      0% { top: 0; }
+      50% { top: 100%; }
+      100% { top: 0; }
+    }
+    
+    .test-pulse {
+      animation: testPulse 1s ease-in-out infinite;
+    }
+    
+    @keyframes testPulse {
+      0%, 100% { 
+        box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.7);
+        background: #f59e0b;
+      }
+      50% { 
+        box-shadow: 0 0 0 10px rgba(245, 158, 11, 0);
+        background: #d97706;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h2>Course Next Clicker</h2>
+  
+  <div class="button-group">
+    <button id="startBtn">Start Automation</button>
+    <button id="stopBtn" disabled>Stop Automation</button>
+    <button id="testBtn" disabled>Do Test Scan</button>
+    <button id="refreshBtn">Refresh Status</button>
+  </div>
+  
+  <div id="status">
+    <span class="status-indicator status-stopped" id="statusIndicator"></span>
+    Status: <span id="state">Loading...</span>
+  </div>
+
+  <p class="tip">Test Scan checks for buttons without clicking. Automation must be stopped to test.</p>
+
+  <div class="debug" id="debugInfo" style="display: none;">
+    <strong>Debug Info:</strong>
+    <div id="debugContent"></div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
