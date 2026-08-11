@@ -53,15 +53,16 @@ Known issues:
 
 - :contentReference[oaicite:1]{index=1}
 - Blender (3D Modeling)
-- C# (Game Logic)
+- UNITY C# (Game Logic)
 
 ---
 
 ## 📌 Notes
 
-This project is for learning and portfolio purposes only.  
+This project is for learning purposes only.  
 Not a final or commercial release.
 This project is currently not available as a playable release while optimization and packaging are still in progress.
+The current build may cause high system load, overheating, crashes, or unexpected restarts, and I am not responsible for any resulting system issues or data loss.
 
 ---
 
